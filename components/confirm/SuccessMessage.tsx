@@ -39,7 +39,6 @@ export default function SuccessMessage({ hasConfirmedMembers, familyMembersCount
             {[
               { href: '/us', label: 'Noi' },
               { href: '/gift-list', label: 'Lista Nozze' },
-              { href: '/contacts', label: 'Contatti' },
             ].map((item) => (
               <Link
                 key={item.href}

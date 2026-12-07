@@ -1,4 +1,4 @@
-export type AlbumId = 'matrimonio' | 'extra' | 'viaggio'
+export type AlbumId = 'matrimonio' | 'viaggio'
 
 export interface AlbumConfig {
   id: AlbumId
@@ -16,6 +16,11 @@ export interface AlbumConfig {
    */
   googlePhotosUrl: string
   /**
+   * Link opzionale a un secondo album Google con scatti extra della stessa
+   * giornata: mostra un pulsante secondario sotto l'album completo.
+   */
+  extraPhotosUrl?: string
+  /**
    * true se l'album Google Foto è collaborativo: mostra l'invito
    * ad aggiungere le proprie foto.
    */
@@ -30,15 +35,7 @@ export const ALBUMS: AlbumConfig[] = [
     subtitle: '13 settembre 2026 · Villa Caiselli',
     folder: 'matrimonio',
     googlePhotosUrl: 'https://photos.app.goo.gl/evmPVhDgMRafaPFJA',
-    guestsCanContribute: false,
-  },
-  {
-    id: 'extra',
-    label: 'Gli extra',
-    ctaLabel: 'Guarda gli scatti extra',
-    subtitle: '13 settembre 2026 · Villa Caiselli',
-    folder: 'extra',
-    googlePhotosUrl: 'https://photos.app.goo.gl/BsNUonbdaMGdpoHs5',
+    extraPhotosUrl: 'https://photos.app.goo.gl/BsNUonbdaMGdpoHs5',
     guestsCanContribute: false,
   },
   {

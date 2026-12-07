@@ -62,7 +62,6 @@ export default function Navigation() {
     { href: '/', label: 'ci siamo sposati!' },
     { href: '/foto', label: 'Foto' },
     { href: '/us', label: 'Noi' },
-    { href: '/contacts', label: 'Contatti' },
   ]
 
   // Add admin links if authenticated

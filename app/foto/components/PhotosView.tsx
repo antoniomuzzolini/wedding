@@ -254,6 +254,17 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
                   ? 'Su Google Foto potete scaricare le foto in alta qualità e aggiungere quelle che avete scattato voi!'
                   : 'Su Google Foto potete vedere tutte le foto e scaricarle in alta qualità.'}
               </p>
+              {album.extraPhotosUrl && (
+                <a
+                  href={album.extraPhotosUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-2 border border-wedding-sage-dark text-wedding-sage-dark px-6 py-3 min-h-[44px] rounded-lg hover:bg-wedding-sage-dark hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-wedding-sage-dark focus-visible:ring-offset-2"
+                >
+                  Qualche scatto extra
+                  <ExternalIcon />
+                </a>
+              )}
             </div>
           )}
         </section>
