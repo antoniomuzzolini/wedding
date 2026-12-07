@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from 'next'
-import { Playfair_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import Navigation from '@/components/Navigation'
 
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Playfair Display (SIL Open Font License) incluso nel progetto: la build non
+// dipende da Google Fonts. File variabile (pesi 400-900), sottoinsieme latino.
+const playfairDisplay = localFont({
+  src: './fonts/PlayfairDisplay-latin-variable.woff2',
+  weight: '400 900',
+  style: 'normal',
+  display: 'swap',
   variable: '--font-playfair',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
 })
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://your-domain.com'
