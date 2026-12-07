@@ -1,12 +1,13 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 import LoadingImage from '@/components/LoadingImage'
 
 export const metadata: Metadata = {
   title: 'Home',
-  description: 'Benvenuti al matrimonio di Francesca Poles e Antonio Muzzolini. Unisciti a noi il 13 Settembre 2026 a Villa Caiselli, Pavia di Udine per celebrare il nostro giorno speciale.',
+  description: 'Francesca Poles e Antonio Muzzolini si sono sposati il 13 Settembre 2026 a Villa Caiselli, Pavia di Udine. Grazie per aver festeggiato con noi!',
   openGraph: {
     title: 'The Puzzles Wedding - Matrimonio Francesca e Antonio',
-    description: 'Unisciti a noi per celebrare il nostro giorno speciale il 13 Settembre 2026',
+    description: 'Grazie per aver festeggiato con noi il 13 Settembre 2026: guarda le foto!',
     images: ['/images/welcome.jpg'],
   },
 }
@@ -24,20 +25,27 @@ export default function Welcome() {
           priority
         />
       </div>
-      
+
       <div className="text-center max-w-4xl mx-auto">
         <h1 className="text-6xl md:text-8xl font-serif text-wedding-sage-dark mb-6 animate-fade-in">
-          Ci sposiamo!
+          Ci siamo sposati!
         </h1>
-        <div className="text-2xl md:text-4xl font-serif text-gray-800 mb-8">
-          <p className="text-xl md:text-2xl text-gray-600 mt-4">
-            Unisciti a noi per il nostro giorno speciale
+        <p className="text-xl md:text-2xl text-gray-600 mt-4">
+          Grazie per aver festeggiato con noi
+        </p>
+        <div className="mt-10 space-y-2">
+          <p className="text-xl text-gray-700">
+            <strong>Domenica 13 Settembre 2026</strong>
           </p>
+          <p className="text-lg text-gray-600">Villa Caiselli, Pavia di Udine</p>
         </div>
-        <div className="mt-12 space-y-4">
-          <p className="text-xl text-gray-700">Data: <strong>Domenica 13 Settembre 2026</strong></p>
-          <p className="text-xl text-gray-700">Luogo: <strong>Villa Caiselli</strong></p>
-          <p className="text-lg text-gray-600">Via della Ferrovia 8, Pavia di Udine</p>
+        <div className="mt-10">
+          <Link
+            href="/foto"
+            className="inline-flex items-center justify-center bg-wedding-sage-dark text-white px-8 py-3 min-h-[44px] rounded-lg hover:bg-opacity-90 transition-colors text-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-wedding-sage-dark focus-visible:ring-offset-2"
+          >
+            Guarda le foto
+          </Link>
         </div>
       </div>
     </div>

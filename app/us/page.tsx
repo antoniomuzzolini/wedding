@@ -88,7 +88,7 @@ export default function Us() {
 
         <div className="mt-16 text-center">
           <p className="text-2xl font-serif text-gray-800">
-            Non vediamo l'ora di festeggiare con voi!
+            Grazie per aver festeggiato con noi!
           </p>
         </div>
       </div>

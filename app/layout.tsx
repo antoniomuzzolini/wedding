@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     default: 'The Puzzles Wedding - Matrimonio Francesca e Antonio',
     template: '%s | The Puzzles Wedding'
   },
-  description: 'Unisciti a Francesca Poles e Antonio Muzzolini per celebrare il loro matrimonio il 13 Settembre 2026 a Villa Caiselli, Pavia di Udine. Conferma la tua presenza e scopri tutti i dettagli del nostro giorno speciale.',
-  keywords: ['matrimonio', 'wedding', 'Francesca Poles', 'Antonio Muzzolini', 'Villa Caiselli', 'Pavia di Udine', '13 Settembre 2026', 'invito matrimonio', 'conferma presenza'],
+  description: 'Francesca Poles e Antonio Muzzolini si sono sposati il 13 Settembre 2026 a Villa Caiselli, Pavia di Udine. Grazie per aver festeggiato con noi: qui trovate le foto del matrimonio e del viaggio di nozze.',
+  keywords: ['matrimonio', 'wedding', 'Francesca Poles', 'Antonio Muzzolini', 'Villa Caiselli', 'Pavia di Udine', '13 Settembre 2026', 'foto matrimonio', 'viaggio di nozze'],
   authors: [{ name: 'Francesca Poles e Antonio Muzzolini' }],
   creator: 'Francesca Poles e Antonio Muzzolini',
   publisher: 'Francesca Poles e Antonio Muzzolini',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'The Puzzles Wedding',
     title: 'The Puzzles Wedding - Matrimonio Francesca e Antonio',
-    description: 'Unisciti a noi per celebrare il nostro giorno speciale il 13 Settembre 2026 a Villa Caiselli, Pavia di Udine',
+    description: 'Grazie per aver festeggiato con noi il 13 Settembre 2026 a Villa Caiselli: guarda le foto del matrimonio e del viaggio di nozze',
     images: [
       {
         url: '/images/welcome.jpg',
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'The Puzzles Wedding - Matrimonio Francesca e Antonio',
-    description: 'Unisciti a noi per celebrare il nostro giorno speciale il 13 Settembre 2026',
+    description: 'Grazie per aver festeggiato con noi il 13 Settembre 2026: guarda le foto!',
     images: ['/images/welcome.jpg'],
   },
   // Sito privato: non indicizzare su Google e sugli altri motori di ricerca
@@ -97,7 +97,7 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: 'Matrimonio Francesca Poles e Antonio Muzzolini',
-    description: 'Unisciti a noi per celebrare il nostro giorno speciale',
+    description: 'Il matrimonio di Francesca e Antonio',
     startDate: '2026-09-13T12:00:00+02:00',
     endDate: '2026-09-13T23:59:59+02:00',
     eventStatus: 'https://schema.org/EventScheduled',

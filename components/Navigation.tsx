@@ -64,10 +64,9 @@ export default function Navigation() {
   }, [pathname])
 
   let navItems = [
-    { href: '/', label: 'ci sposiamo!' },
+    { href: '/', label: 'ci siamo sposati!' },
     { href: '/foto', label: 'Foto' },
     { href: '/us', label: 'Noi' },
-    { href: '/gift-list', label: 'Lista Nozze' },
     { href: '/contacts', label: 'Contatti' },
   ]
 
