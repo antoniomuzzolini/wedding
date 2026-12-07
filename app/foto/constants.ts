@@ -47,7 +47,7 @@ export const ALBUMS: AlbumConfig[] = [
     ctaLabel: 'Guarda le foto del viaggio di nozze',
     subtitle: 'Giappone',
     folder: 'viaggio',
-    googlePhotosUrl: '',
+    googlePhotosUrl: 'https://photos.app.goo.gl/XuYxrFTpEY1XKdWN9',
     guestsCanContribute: false,
   },
 ]
