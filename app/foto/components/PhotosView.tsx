@@ -179,6 +179,22 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
             )}
           </div>
 
+          {album.mapImage && (
+            <figure className="mb-6 md:mb-8 flex flex-col items-center">
+              <LoadingImage
+                src={album.mapImage}
+                alt={`Itinerario · ${album.label}`}
+                width={900}
+                height={1200}
+                className="w-full max-w-xs sm:max-w-sm h-auto rounded-lg border border-black/[0.06] shadow-soft"
+                sizes="(max-width: 640px) 80vw, 384px"
+              />
+              <figcaption className="mt-3 text-sm text-gray-600 text-center">
+                Il nostro itinerario in Giappone
+              </figcaption>
+            </figure>
+          )}
+
           {album.id === 'matrimonio' && (
             <div className="mb-6 md:mb-8">
               <div className="relative aspect-video rounded-lg overflow-hidden border border-black/[0.06] shadow-soft bg-black">

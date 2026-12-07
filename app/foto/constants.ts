@@ -21,6 +21,11 @@ export interface AlbumConfig {
    */
   extraPhotosUrl?: string
   /**
+   * Immagine opzionale mostrata come banner in cima all'album
+   * (es. la mappa dell'itinerario del viaggio).
+   */
+  mapImage?: string
+  /**
    * true se l'album Google Foto è collaborativo: mostra l'invito
    * ad aggiungere le proprie foto.
    */
@@ -45,6 +50,7 @@ export const ALBUMS: AlbumConfig[] = [
     subtitle: 'Giappone',
     folder: 'viaggio',
     googlePhotosUrl: 'https://photos.app.goo.gl/XuYxrFTpEY1XKdWN9',
+    mapImage: '/images/foto/viaggio-mappa.jpg',
     guestsCanContribute: false,
   },
 ]
