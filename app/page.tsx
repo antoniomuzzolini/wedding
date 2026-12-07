@@ -16,12 +16,13 @@ export default function Welcome() {
   return (
     <div className="flex flex-col items-center justify-center px-4 pt-8 pb-16">
       {/* Header Image */}
-      <div className="w-full max-w-6xl mb-8 relative h-64 md:h-96 rounded-lg overflow-hidden shadow-xl">
+      <div className="w-full max-w-6xl mb-8 relative aspect-video md:aspect-[21/9] rounded-lg overflow-hidden shadow-xl">
         <LoadingImage
           src="/images/welcome.jpg"
           alt="Francesca Poles e Antonio Muzzolini - Matrimonio 13 Settembre 2026 Villa Caiselli"
           fill
-          className="object-cover"
+          sizes="(max-width: 1152px) 100vw, 1152px"
+          className="object-cover object-[center_70%]"
           priority
         />
       </div>
