@@ -3,6 +3,14 @@ const nextConfig = {
   reactStrictMode: true,
   // Header noindex su tutte le risposte (pagine, immagini, PDF, API):
   // impedisce l'indicizzazione anche delle risorse che non hanno meta tag
+  // Dopo il matrimonio il QR code degli inviti (/confirm?id=...) porta alla
+  // pagina Foto. La query string viene mantenuta, così /foto può salutare
+  // l'ospite per nome. Non permanente: si può tornare indietro senza cache.
+  async redirects() {
+    return [
+      { source: '/confirm', destination: '/foto', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {

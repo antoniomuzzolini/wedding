@@ -3,14 +3,12 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { getCachedGuestCode } from '@/lib/utils/guest-cache'
 
 export default function Navigation() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [lastScrollY, setLastScrollY] = useState(0)
-  const [cachedGuestCode, setCachedGuestCode] = useState<string | null>(null)
   const [isAdmin, setIsAdmin] = useState(false)
 
   useEffect(() => {
@@ -38,12 +36,8 @@ export default function Navigation() {
     setMobileMenuOpen(false)
   }, [pathname])
 
-  // Check for cached guest code and admin authentication on mount and when pathname changes
+  // Check admin authentication on mount and when pathname changes
   useEffect(() => {
-    const code = getCachedGuestCode()
-    setCachedGuestCode(code)
-    
-    // Check admin authentication
     const checkAdminAuth = () => {
       if (typeof window !== 'undefined') {
         const stored = localStorage.getItem('adminAuthenticated')
@@ -51,57 +45,31 @@ export default function Navigation() {
         setIsAdmin(stored === 'true' && !!storedKey)
       }
     }
-    
+
     checkAdminAuth()
-    
-    // Listen for storage changes to update when guest code is saved
+
     const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === 'guestConfirmationCode') {
-        const code = getCachedGuestCode()
-        setCachedGuestCode(code)
-      }
       if (e.key === 'adminAuthenticated' || e.key === 'adminKey') {
         checkAdminAuth()
       }
     }
-    
-    // Also listen for custom event for same-window updates
-    const handleCustomStorageChange = () => {
-      const code = getCachedGuestCode()
-      setCachedGuestCode(code)
-    }
-    
-    // Listen for admin auth changes
-    const handleAdminAuthChange = () => {
-      checkAdminAuth()
-    }
-    
+
     window.addEventListener('storage', handleStorageChange)
-    window.addEventListener('guestCodeSaved', handleCustomStorageChange)
-    window.addEventListener('adminAuthChanged', handleAdminAuthChange)
-    
+    window.addEventListener('adminAuthChanged', checkAdminAuth)
+
     return () => {
       window.removeEventListener('storage', handleStorageChange)
-      window.removeEventListener('guestCodeSaved', handleCustomStorageChange)
-      window.removeEventListener('adminAuthChanged', handleAdminAuthChange)
+      window.removeEventListener('adminAuthChanged', checkAdminAuth)
     }
   }, [pathname])
 
-  const baseNavItems = [
+  let navItems = [
     { href: '/', label: 'ci sposiamo!' },
+    { href: '/foto', label: 'Foto' },
     { href: '/us', label: 'Noi' },
     { href: '/gift-list', label: 'Lista Nozze' },
     { href: '/contacts', label: 'Contatti' },
   ]
-
-  // Add "Conferma Presenza" only if guest code is cached
-  let navItems = cachedGuestCode
-    ? [
-        ...baseNavItems.slice(0, 2),
-        { href: `/confirm?id=${cachedGuestCode}`, label: 'Conferma Presenza' },
-        ...baseNavItems.slice(2),
-      ]
-    : baseNavItems
 
   // Add admin links if authenticated
   if (isAdmin) {

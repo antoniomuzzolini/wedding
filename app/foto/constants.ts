@@ -1,0 +1,45 @@
+export type AlbumId = 'matrimonio' | 'viaggio'
+
+export interface AlbumConfig {
+  id: AlbumId
+  /** Etichetta della scheda */
+  label: string
+  /** Riga sotto il titolo dell'album */
+  subtitle: string
+  /** Cartella in public/images/foto/ con la selezione di foto mostrate sul sito */
+  folder: string
+  /**
+   * Link condiviso all'album completo su Google Foto
+   * (es. https://photos.app.goo.gl/...). Lascia vuoto per nascondere il pulsante.
+   */
+  googlePhotosUrl: string
+  /**
+   * true se l'album Google Foto è collaborativo: mostra l'invito
+   * ad aggiungere le proprie foto.
+   */
+  guestsCanContribute: boolean
+}
+
+export const ALBUMS: AlbumConfig[] = [
+  {
+    id: 'matrimonio',
+    label: 'Il matrimonio',
+    subtitle: '13 settembre 2026 · Villa Caiselli',
+    folder: 'matrimonio',
+    googlePhotosUrl: '',
+    guestsCanContribute: false,
+  },
+  {
+    id: 'viaggio',
+    label: 'Il viaggio di nozze',
+    subtitle: 'Giappone',
+    folder: 'viaggio',
+    googlePhotosUrl: '',
+    guestsCanContribute: false,
+  },
+]
+
+export const DEFAULT_ALBUM: AlbumId = 'matrimonio'
+
+export const THANK_YOU_TEXT =
+  'Grazie per aver contribuito a rendere questa giornata indimenticabile, e per averci permesso di viaggiare in un Paese che ci ha regalato tantissimo: dalle lezioni di vita ai centimetri in vita!'
