@@ -29,7 +29,7 @@ export const ALBUMS: AlbumConfig[] = [
     ctaLabel: 'Guarda le foto del matrimonio',
     subtitle: '13 settembre 2026 · Villa Caiselli',
     folder: 'matrimonio',
-    googlePhotosUrl: '',
+    googlePhotosUrl: 'https://photos.app.goo.gl/evmPVhDgMRafaPFJA',
     guestsCanContribute: false,
   },
   {
