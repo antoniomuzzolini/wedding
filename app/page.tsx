@@ -16,7 +16,7 @@ export default function Welcome() {
   return (
     <div className="flex flex-col items-center justify-center px-4 pt-8 pb-16">
       {/* Header Image */}
-      <div className="w-full max-w-6xl mb-8 relative aspect-video md:aspect-[21/9] rounded-lg overflow-hidden shadow-xl">
+      <div className="w-full max-w-6xl mb-8 relative aspect-video md:aspect-[21/9] rounded-lg overflow-hidden border border-black/[0.06] shadow-soft">
         <LoadingImage
           src="/images/welcome.jpg"
           alt="Francesca Poles e Antonio Muzzolini - Matrimonio 13 Settembre 2026 Villa Caiselli"
@@ -28,7 +28,7 @@ export default function Welcome() {
       </div>
 
       <div className="text-center max-w-4xl mx-auto">
-        <h1 className="text-6xl md:text-8xl font-serif text-wedding-sage-dark mb-6 animate-fade-in">
+        <h1 className="text-6xl md:text-8xl leading-[1.1] font-serif text-wedding-sage-dark mb-6">
           Ci siamo sposati!
         </h1>
         <p className="text-xl md:text-2xl text-gray-600 mt-4">
@@ -36,7 +36,7 @@ export default function Welcome() {
         </p>
         <div className="mt-10 space-y-2">
           <p className="text-xl text-gray-700">
-            <strong>Domenica 13 Settembre 2026</strong>
+            <span className="font-semibold">Domenica 13 Settembre 2026</span>
           </p>
           <p className="text-lg text-gray-600">Villa Caiselli, Pavia di Udine</p>
         </div>

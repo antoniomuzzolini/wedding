@@ -4,6 +4,8 @@ export interface AlbumConfig {
   id: AlbumId
   /** Etichetta della scheda */
   label: string
+  /** Testo del pulsante che porta a questo album */
+  ctaLabel: string
   /** Riga sotto il titolo dell'album */
   subtitle: string
   /** Cartella in public/images/foto/ con la selezione di foto mostrate sul sito */
@@ -24,6 +26,7 @@ export const ALBUMS: AlbumConfig[] = [
   {
     id: 'matrimonio',
     label: 'Il matrimonio',
+    ctaLabel: 'Guarda le foto del matrimonio',
     subtitle: '13 settembre 2026 · Villa Caiselli',
     folder: 'matrimonio',
     googlePhotosUrl: '',
@@ -32,6 +35,7 @@ export const ALBUMS: AlbumConfig[] = [
   {
     id: 'viaggio',
     label: 'Il viaggio di nozze',
+    ctaLabel: 'Guarda le foto del viaggio di nozze',
     subtitle: 'Giappone',
     folder: 'viaggio',
     googlePhotosUrl: '',

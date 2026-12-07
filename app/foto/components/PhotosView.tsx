@@ -67,6 +67,7 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
 
   const album = ALBUMS.find((a) => a.id === activeAlbum) ?? ALBUMS[0]
   const albumImages = images[album.id] ?? []
+  const otherAlbum = ALBUMS.find((a) => a.id !== album.id)
 
   const selectAlbum = useCallback((id: AlbumId) => {
     setActiveAlbum(id)
@@ -95,20 +96,20 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
       <div className="max-w-5xl mx-auto">
         {/* Ringraziamento */}
         <header className="max-w-3xl mx-auto text-center mb-12">
-          <h1 className="text-5xl md:text-6xl font-serif text-wedding-sage-dark mb-8">
+          <h1 className="text-5xl md:text-6xl leading-[1.1] font-serif text-wedding-sage-dark mb-8">
             Grazie di cuore
           </h1>
-          <div className="bg-white/60 p-6 md:p-8 rounded-lg shadow-lg">
+          <div className="card-surface p-6 md:p-8">
             {guestCode && (
               <p
-                className={`text-xl md:text-2xl font-serif text-wedding-sage-dark mb-3 min-h-[1.75rem] md:min-h-[2rem] transition-opacity duration-500 ${
+                className={`text-xl md:text-2xl font-serif text-wedding-sage-dark mb-3 min-h-[1.75rem] md:min-h-[2rem] transition-opacity duration-300 ease-out ${
                   guestNames ? 'opacity-100' : 'opacity-0'
                 }`}
               >
-                {guestNames ? `Cari ${guestNames},` : ' '}
+                {guestNames ? `Ciao ${guestNames},` : ' '}
               </p>
             )}
-            <p className="text-lg md:text-xl text-gray-700 leading-relaxed text-balance">
+            <p className="max-w-prose mx-auto text-lg md:text-xl text-gray-700 leading-[1.6] text-balance">
               {THANK_YOU_TEXT}
             </p>
             <p className="mt-4 text-lg font-serif text-gray-800">Francesca & Antonio</p>
@@ -120,7 +121,7 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
           <div
             role="tablist"
             aria-label="Album fotografici"
-            className="inline-flex rounded-full bg-white/80 p-1 shadow-sm border border-wedding-sage-dark/20"
+            className="inline-flex rounded-full bg-white/90 p-1 border border-black/[0.08]"
           >
             {ALBUMS.map((a, index) => {
               const isActive = a.id === activeAlbum
@@ -155,11 +156,11 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
           role="tabpanel"
           id={`panel-${album.id}`}
           aria-labelledby={`tab-${album.id}`}
-          className="bg-white/60 rounded-lg shadow-lg p-4 md:p-8"
+          className="card-surface p-4 md:p-8"
         >
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
             <div className="text-center sm:text-left">
-              <h2 className="text-3xl font-serif text-wedding-sage-dark">{album.label}</h2>
+              <h2 className="text-3xl leading-tight font-serif text-wedding-sage-dark">{album.label}</h2>
               <p className="text-gray-600 mt-1">
                 {album.subtitle}
                 {albumImages.length > 0 && ` · ${albumImages.length} foto`}
@@ -172,7 +173,7 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 self-center sm:self-auto text-wedding-sage-dark underline underline-offset-4 hover:opacity-80 min-h-[44px]"
               >
-                Album completo su Google Foto
+                Apri su Google Foto
                 <ExternalIcon />
               </a>
             )}
@@ -185,14 +186,14 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
                   <button
                     type="button"
                     onClick={() => setSelectedImage({ src, sectionName: album.id, index })}
-                    className="relative block w-full aspect-square rounded-lg overflow-hidden shadow-md group focus:outline-none focus-visible:ring-2 focus-visible:ring-wedding-sage-dark focus-visible:ring-offset-2"
+                    className="relative block w-full aspect-square rounded-lg overflow-hidden border border-black/[0.06] shadow-soft group focus:outline-none focus-visible:ring-2 focus-visible:ring-wedding-sage-dark focus-visible:ring-offset-2"
                     aria-label={`Apri foto ${index + 1} di ${albumImages.length}`}
                   >
                     <LoadingImage
                       src={src}
                       alt={`${album.label} - foto ${index + 1}`}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-105"
                       sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                   </button>
@@ -204,8 +205,19 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
               <p className="text-lg text-gray-700">
                 Stiamo scegliendo le foto più belle: tornate a trovarci presto!
               </p>
-              {album.googlePhotosUrl && (
+              {album.googlePhotosUrl ? (
                 <p className="text-gray-600 mt-2">Nel frattempo potete sfogliare l&apos;album completo.</p>
+              ) : (
+                otherAlbum &&
+                images[otherAlbum.id]?.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => selectAlbum(otherAlbum.id)}
+                    className="mt-6 inline-flex items-center justify-center bg-wedding-sage-dark text-white px-6 py-3 min-h-[44px] rounded-lg hover:bg-opacity-90 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-wedding-sage-dark focus-visible:ring-offset-2"
+                  >
+                    {otherAlbum.ctaLabel}
+                  </button>
+                )
               )}
             </div>
           )}
@@ -237,6 +249,7 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
           gallerySections={images}
           onClose={closeModal}
           onNavigate={navigateImage}
+          albumLabel={ALBUMS.find((a) => a.id === selectedImage.sectionName)?.label}
         />
       )}
     </div>

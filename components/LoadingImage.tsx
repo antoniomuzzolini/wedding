@@ -44,7 +44,7 @@ export default function LoadingImage({
         {...props}
         className={[
           className || '',
-          'transition-opacity duration-500',
+          'transition-opacity duration-300 ease-out',
           loaded ? 'opacity-100' : 'opacity-0',
         ].join(' ')}
         onLoad={(e) => {

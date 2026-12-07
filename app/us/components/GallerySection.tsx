@@ -8,28 +8,30 @@ interface GallerySectionProps {
 }
 
 export default function GallerySection({ sectionName, images, onImageClick }: GallerySectionProps) {
+  const title = formatSectionName(sectionName)
   return (
-    <div className="mb-12">
-      <h3 className="text-3xl font-serif text-wedding-sage-dark mb-6 text-center capitalize">
-        {formatSectionName(sectionName)}
-      </h3>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    <section className="mb-12" aria-label={title}>
+      <h3 className="text-3xl font-serif text-wedding-sage-dark mb-6 text-center">{title}</h3>
+      <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4">
         {images.map((src, index) => (
-          <div
-            key={index}
-            onClick={() => onImageClick(src, sectionName, index)}
-            className="relative aspect-square rounded-lg overflow-hidden shadow-lg hover:scale-105 transition-transform cursor-pointer group"
-          >
-            <LoadingImage
-              src={src}
-              alt={`${formatSectionName(sectionName)} - Foto ${index + 1}`}
-              fill
-              className="object-cover group-hover:brightness-110 transition-all"
-              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            />
-          </div>
+          <li key={src}>
+            <button
+              type="button"
+              onClick={() => onImageClick(src, sectionName, index)}
+              aria-label={`Apri foto ${index + 1} di ${images.length} - ${title}`}
+              className="relative block w-full aspect-square rounded-lg overflow-hidden border border-black/[0.06] shadow-soft group focus:outline-none focus-visible:ring-2 focus-visible:ring-wedding-sage-dark focus-visible:ring-offset-2"
+            >
+              <LoadingImage
+                src={src}
+                alt={`${title} - foto ${index + 1}`}
+                fill
+                className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-105"
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              />
+            </button>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   )
 }

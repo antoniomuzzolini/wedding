@@ -2,39 +2,34 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+
+const linkFocus =
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-wedding-sage-dark focus-visible:ring-offset-2'
 
 export default function Navigation() {
   const pathname = usePathname()
-  const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [lastScrollY, setLastScrollY] = useState(0)
   const [isAdmin, setIsAdmin] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      
-      // Use hysteresis: hide when scrolling down past 50, show when scrolling up past 30
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        // Scrolling down and past threshold - hide
-        setScrolled(true)
-      } else if (currentScrollY < lastScrollY && currentScrollY < 20) {
-        // Scrolling up and below threshold - show
-        setScrolled(false)
-      }
-      
-      setLastScrollY(currentScrollY)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [lastScrollY])
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   // Close mobile menu when route changes
   useEffect(() => {
     setMobileMenuOpen(false)
   }, [pathname])
+
+  // Close mobile menu with Escape and give focus back to the menu button
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [mobileMenuOpen])
 
   // Check admin authentication on mount and when pathname changes
   useEffect(() => {
@@ -81,102 +76,109 @@ export default function Navigation() {
   }
 
   return (
-    <nav className="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
-      {/* Mobile topbar - always visible with title + hamburger */}
-      <div className="md:hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <h2 className="text-xl font-serif text-wedding-sage-dark">
-              Francesca & Antonio
-            </h2>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-gray-700 hover:text-wedding-sage-dark transition-colors"
-              aria-label="Menu"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                {mobileMenuOpen ? (
-                  <path d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop: Top row with names - disappears on scroll */}
-      <div
-        className={`hidden md:block transition-all duration-300 overflow-hidden ${
-          scrolled ? 'h-0 opacity-0' : 'h-12 opacity-100'
-        }`}
-      >
+    <>
+      {/* Desktop: riga con i nomi, scorre via con la pagina (non è sticky) */}
+      <header className="hidden md:block relative z-50 bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center h-12">
-            <h2 className="text-2xl font-serif text-wedding-sage-dark">
-              Francesca & Antonio
-            </h2>
+            <p className="text-2xl font-serif text-wedding-sage-dark">Francesca & Antonio</p>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Desktop: Navigation menu - always visible */}
-      <div className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-center items-center h-16">
-          <div className="flex space-x-8">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`px-3 py-2 text-sm font-medium transition-colors uppercase ${
-                    isActive
-                      ? 'text-wedding-sage-dark border-b-2 border-wedding-sage-dark'
-                      : 'text-gray-700 hover:text-wedding-sage-dark'
-                  }`}
+      <nav
+        aria-label="Navigazione principale"
+        className="bg-white/95 border-b border-black/[0.06] sticky top-0 z-50"
+      >
+        {/* Mobile topbar - always visible with title + hamburger */}
+        <div className="md:hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between h-16">
+              <Link href="/" className={`inline-flex items-center min-h-[44px] text-xl font-serif text-wedding-sage-dark rounded ${linkFocus}`}>
+                Francesca & Antonio
+              </Link>
+              <button
+                ref={menuButtonRef}
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className={`-mr-2.5 p-2.5 rounded-lg text-gray-700 hover:text-wedding-sage-dark transition-colors ${linkFocus}`}
+                aria-label={mobileMenuOpen ? 'Chiudi menu' : 'Apri menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
                 >
-                  {item.label}
-                </Link>
-              )
-            })}
+                  {mobileMenuOpen ? (
+                    <path d="M6 18L18 6M6 6l12 12" />
+                  ) : (
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Mobile menu dropdown */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t shadow-lg">
-          <div className="px-4 py-4 space-y-2">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-4 py-3 text-base font-medium transition-colors uppercase rounded-lg ${
-                    isActive
-                      ? 'text-wedding-sage-dark bg-wedding-sage-dark/10'
-                      : 'text-gray-700 hover:text-wedding-sage-dark hover:bg-gray-50'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
+        {/* Desktop: Navigation menu - always visible */}
+        <div className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center items-center h-16">
+            <ul className="flex space-x-8">
+              {navItems.map((item) => {
+                const isActive = pathname === item.href
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`inline-flex items-center min-h-[44px] px-3 text-sm font-medium transition-colors uppercase border-b-2 ${linkFocus} ${
+                        isActive
+                          ? 'text-wedding-sage-dark border-wedding-sage-dark'
+                          : 'text-gray-700 border-transparent hover:text-wedding-sage-dark'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
         </div>
-      )}
-    </nav>
+
+        {/* Mobile menu dropdown */}
+        {mobileMenuOpen && (
+          <div id="mobile-menu" className="md:hidden bg-white border-t border-black/[0.06] shadow-soft">
+            <ul className="px-4 py-4 space-y-2">
+              {navItems.map((item) => {
+                const isActive = pathname === item.href
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`block px-4 py-3 text-base font-medium transition-colors uppercase rounded-lg ${linkFocus} ${
+                        isActive
+                          ? 'text-wedding-sage-dark bg-wedding-sage-dark/10'
+                          : 'text-gray-700 hover:text-wedding-sage-dark hover:bg-gray-50'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
+      </nav>
+    </>
   )
 }

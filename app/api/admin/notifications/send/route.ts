@@ -193,8 +193,8 @@ async function sendEmail(
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; background-color: #FFFFFF; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
               <!-- Header -->
               <tr>
-                <td align="center" style="padding: 40px 40px 30px 40px; border-bottom: 2px solid #7A9C96;">
-                  <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 36px; font-weight: 600; color: #7A9C96; line-height: 1.2;">
+                <td align="center" style="padding: 40px 40px 30px 40px; border-bottom: 2px solid #3d7a62;">
+                  <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 36px; font-weight: 600; color: #3d7a62; line-height: 1.2;">
                     Francesca e Antonio
                   </h1>
                 </td>
@@ -225,7 +225,7 @@ async function sendEmail(
                   <p style="margin: 0 0 15px 0; font-size: 16px; line-height: 1.6; color: #666666;">
                     Visita il nostro sito:
                   </p>
-                  <a href="${siteUrl}" style="display: inline-block; color: #7A9C96; text-decoration: none; font-size: 16px; font-weight: 600; border-bottom: 2px solid #7A9C96; padding-bottom: 2px;">
+                  <a href="${siteUrl}" style="display: inline-block; color: #3d7a62; text-decoration: none; font-size: 16px; font-weight: 600; border-bottom: 2px solid #3d7a62; padding-bottom: 2px;">
                     ${siteUrl}
                   </a>
                 </td>
