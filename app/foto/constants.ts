@@ -1,4 +1,4 @@
-export type AlbumId = 'matrimonio' | 'viaggio'
+export type AlbumId = 'matrimonio' | 'extra' | 'viaggio'
 
 export interface AlbumConfig {
   id: AlbumId
@@ -30,6 +30,15 @@ export const ALBUMS: AlbumConfig[] = [
     subtitle: '13 settembre 2026 · Villa Caiselli',
     folder: 'matrimonio',
     googlePhotosUrl: 'https://photos.app.goo.gl/evmPVhDgMRafaPFJA',
+    guestsCanContribute: false,
+  },
+  {
+    id: 'extra',
+    label: 'Gli extra',
+    ctaLabel: 'Guarda gli scatti extra',
+    subtitle: '13 settembre 2026 · Villa Caiselli',
+    folder: 'extra',
+    googlePhotosUrl: 'https://photos.app.goo.gl/BsNUonbdaMGdpoHs5',
     guestsCanContribute: false,
   },
   {
