@@ -179,6 +179,22 @@ export default function PhotosView({ images, initialAlbum, guestCode }: PhotosVi
             )}
           </div>
 
+          {album.id === 'matrimonio' && (
+            <div className="mb-6 md:mb-8">
+              <div className="relative aspect-video rounded-lg overflow-hidden border border-black/[0.06] shadow-soft bg-black">
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src="https://www.youtube-nocookie.com/embed/BptM1fLEPQw"
+                  title="Francesca & Antonio - Il nostro matrimonio"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          )}
+
           {albumImages.length > 0 ? (
             <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4">
               {albumImages.map((src, index) => (
